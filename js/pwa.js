@@ -82,27 +82,28 @@ let deferredInstallPrompt = null;
       const rawMessage = data?.marineHeatWave?.message || '';
       if (!rawMessage) {
         const unavailMsg = globalThis.i18n?.t('mhw.unavailable', 'Marine Heat Wave message is unavailable. Open the official page for the latest information.') || 'Marine Heat Wave message is unavailable. Open the official page for the latest information.';
-        container.innerHTML = `<article class="district-advisory"><p>${unavailMsg}</p></article>`;
+        container.innerHTML = `<article class="district-advisory"><p>${escapeHtml(unavailMsg)}</p></article>`;
         return;
       }
 
       const items = parseMhwMessage(rawMessage);
       if (items.length === 0) {
         const translatedRaw = globalThis.i18n?.translateMhwText(rawMessage) || rawMessage;
-        container.innerHTML = `<article class="district-advisory"><p>${translatedRaw}</p></article>`;
+        container.innerHTML = `<article class="district-advisory"><p>${escapeHtml(translatedRaw)}</p></article>`;
         return;
       }
 
       container.innerHTML = items.map(item => {
         const translatedText = globalThis.i18n?.translateMhwText(item.text) || item.text;
         const translatedTitle = globalThis.i18n?.translateCoralArea(item.title) || globalThis.i18n?.translateSectorName(item.title) || item.title;
+        const safeSeverity = escapeHtml(item.severity);
         return `
-        <article class="district-advisory severity-${item.severity}">
+        <article class="district-advisory severity-${safeSeverity}">
           <div class="district-advisory-head">
-            <h3>${translatedTitle}</h3>
-            <span class="severity-pill ${item.severity}">${item.category}${item.spreading ? ` · ${item.spreading}` : ''}</span>
+            <h3>${escapeHtml(translatedTitle)}</h3>
+            <span class="severity-pill ${safeSeverity}">${escapeHtml(item.category)}${item.spreading ? ` · ${escapeHtml(item.spreading)}` : ''}</span>
           </div>
-          <p>${translatedText}</p>
+          <p>${escapeHtml(translatedText)}</p>
         </article>
       `;
       }).join('');
@@ -127,7 +128,7 @@ let deferredInstallPrompt = null;
       const regions = data?.coralBleaching?.regions || [];
       if (!regions.length) {
         const unavailMsg = globalThis.i18n?.t('cbas.unavailable', 'Coral Bleaching Alert data is currently unavailable. Please verify with the official INCOIS CBAS portal.') || 'Coral Bleaching Alert data is currently unavailable. Please verify with the official INCOIS CBAS portal.';
-        container.innerHTML = `<article class="district-advisory"><p>${unavailMsg}</p></article>`;
+        container.innerHTML = `<article class="district-advisory"><p>${escapeHtml(unavailMsg)}</p></article>`;
         return;
       }
 
@@ -136,6 +137,7 @@ let deferredInstallPrompt = null;
 
       container.innerHTML = regions.map(reg => {
         const sev = reg.severity || 'safe';
+        const safeSev = escapeHtml(sev);
         const isAlert = sev === 'warning' || sev === 'alert';
         const isWatch = sev === 'watch';
         const icon = isAlert ? '🔴' : (isWatch ? '🟡' : '🟢');
@@ -143,19 +145,19 @@ let deferredInstallPrompt = null;
         const translatedDhw = globalThis.i18n?.translateStressLevel(reg.dhw) || reg.dhw || 'No Stress';
         const translatedHs = globalThis.i18n?.translateStressLevel(reg.hs) || reg.hs || 'No Stress';
         return `
-          <article class="district-advisory coral-region-card severity-${sev}">
+          <article class="district-advisory coral-region-card severity-${safeSev}">
             <div class="district-advisory-head">
-              <h3>${icon} ${translatedArea}</h3>
-              <span class="severity-pill ${sev}">${translatedDhw}</span>
+              <h3>${icon} ${escapeHtml(translatedArea)}</h3>
+              <span class="severity-pill ${safeSev}">${escapeHtml(translatedDhw)}</span>
             </div>
             <div class="coral-card-metrics">
               <div class="coral-metric-row">
-                <span class="coral-metric-label">${hsLbl}</span>
-                <strong class="coral-metric-value">${translatedHs}</strong>
+                <span class="coral-metric-label">${escapeHtml(hsLbl)}</span>
+                <strong class="coral-metric-value">${escapeHtml(translatedHs)}</strong>
               </div>
               <div class="coral-metric-row">
-                <span class="coral-metric-label">${dhwLbl}</span>
-                <strong class="coral-metric-value">${translatedDhw}</strong>
+                <span class="coral-metric-label">${escapeHtml(dhwLbl)}</span>
+                <strong class="coral-metric-value">${escapeHtml(translatedDhw)}</strong>
               </div>
             </div>
           </article>
@@ -253,9 +255,9 @@ let deferredInstallPrompt = null;
           banner.innerHTML = `
             <div class="sw-update-content">
               <span class="sw-update-icon" aria-hidden="true">⚠️</span>
-              <span class="sw-update-text" data-i18n="sw.update_available">${updateMsg}</span>
+              <span class="sw-update-text" data-i18n="sw.update_available">${escapeHtml(updateMsg)}</span>
             </div>
-            <button type="button" class="sw-update-btn" id="swRefreshBtn" data-i18n="sw.refresh">${refreshLbl}</button>
+            <button type="button" class="sw-update-btn" id="swRefreshBtn" data-i18n="sw.refresh">${escapeHtml(refreshLbl)}</button>
           `;
           document.body.appendChild(banner);
 

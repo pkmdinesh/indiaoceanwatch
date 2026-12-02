@@ -263,9 +263,9 @@
     var col2 = document.getElementById('svasColDay2');
     var col3 = document.getElementById('svasColDay3');
 
-    if (col1) col1.innerHTML = t('svas.day1', 'Day-1') + (dates[0] ? '<small class="svas-header-date">' + dates[0] + '</small>' : '');
-    if (col2) col2.innerHTML = t('svas.day2', 'Day-2') + (dates[1] ? '<small class="svas-header-date">' + dates[1] + '</small>' : '');
-    if (col3) col3.innerHTML = t('svas.day3', 'Day-3') + (dates[2] ? '<small class="svas-header-date">' + dates[2] + '</small>' : '');
+    if (col1) col1.innerHTML = escapeHtml(t('svas.day1', 'Day-1')) + (dates[0] ? '<small class="svas-header-date">' + escapeHtml(dates[0]) + '</small>' : '');
+    if (col2) col2.innerHTML = escapeHtml(t('svas.day2', 'Day-2')) + (dates[1] ? '<small class="svas-header-date">' + escapeHtml(dates[1]) + '</small>' : '');
+    if (col3) col3.innerHTML = escapeHtml(t('svas.day3', 'Day-3')) + (dates[2] ? '<small class="svas-header-date">' + escapeHtml(dates[2]) + '</small>' : '');
 
     // 3. Render Matrix Body
     var tbody = document.getElementById('svasMatrixBody');
@@ -288,9 +288,9 @@
             bodyHtml += '<td class="svas-status-cell ' + (isAlert ? 'cell-alert' : 'cell-safe') + '">';
             bodyHtml += '<div class="svas-cell-pill ' + (isAlert ? 'pill-alert' : 'pill-safe') + '">';
             if (isAlert) {
-              bodyHtml += '<span class="svas-pill-icon">⚠️</span> <strong>' + t('svas.badge_alert', 'Alert') + '</strong>';
+              bodyHtml += '<span class="svas-pill-icon">⚠️</span> <strong>' + escapeHtml(t('svas.badge_alert', 'Alert')) + '</strong>';
             } else {
-              bodyHtml += '<span class="svas-pill-icon">✅</span> <strong>' + t('svas.badge_safe', 'Safe') + '</strong>';
+              bodyHtml += '<span class="svas-pill-icon">✅</span> <strong>' + escapeHtml(t('svas.badge_safe', 'Safe')) + '</strong>';
             }
             bodyHtml += '</div>';
             if (isAlert && day.distance) {

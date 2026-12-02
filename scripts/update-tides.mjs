@@ -1,8 +1,163 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const projectRoot = process.argv[2] && !process.argv[2].startsWith('-') ? path.resolve(process.argv[2]) : path.resolve('.');
 const targetPath = path.join(projectRoot, 'data', 'tides.json');
+const OSF_MAX_AGE_MS = 30 * 60 * 1000;
+
+function loadStationCoordinates() {
+  const portTidesPath = path.join(projectRoot, 'js', 'port-tides.js');
+  if (!fs.existsSync(portTidesPath)) return {};
+  try {
+    const src = fs.readFileSync(portTidesPath, 'utf8');
+    const match = src.match(/var NATIONAL_TIDE_STATIONS\s*=\s*(\[[\s\S]*?\]);/);
+    if (!match) return {};
+    const context = {};
+    vm.runInNewContext(`stations = ${match[1]};`, context);
+    const map = {};
+    for (const st of context.stations || []) {
+      if (st && st.id) map[st.id] = st;
+    }
+    return map;
+  } catch (err) {
+    console.warn('[OSF] Failed to load station coordinates from js/port-tides.js:', err.message);
+    return {};
+  }
+}
+
+function degreesToCardinal(deg) {
+  if (!Number.isFinite(deg)) return null;
+  const cardinals = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+  const idx = Math.round(((deg % 360) + 360) % 360 / 22.5) % 16;
+  return cardinals[idx];
+}
+
+async function getIncoisModelFileNames() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  const yyyymmdd = d.toISOString().slice(0, 10).replace(/-/g, '');
+  let ww3File = `rsmc_combined_ww3_${yyyymmdd}.nc`;
+  let currentsFile = `CURRENTS_NIO_${yyyymmdd}.nc`;
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const [ww3Res, curRes] = await Promise.allSettled([
+      fetch('https://incois.gov.in/thredds/catalog/osf/ww3/catalog.html', { signal: controller.signal }),
+      fetch('https://incois.gov.in/thredds/catalog/osf/currents/catalog.html', { signal: controller.signal })
+    ]);
+    clearTimeout(timeoutId);
+
+    if (ww3Res.status === 'fulfilled' && ww3Res.value.ok) {
+      const text = await ww3Res.value.text();
+      const matches = text.match(/rsmc_combined_ww3_(\d{8})\.nc/g);
+      if (matches && matches.length) ww3File = matches[matches.length - 1];
+    }
+    if (curRes.status === 'fulfilled' && curRes.value.ok) {
+      const text = await curRes.value.text();
+      const matches = text.match(/CURRENTS_NIO_(\d{8})\.nc/g);
+      if (matches && matches.length) currentsFile = matches[matches.length - 1];
+    }
+  } catch (err) {
+    console.warn('[OSF] THREDDS catalog discovery fallback:', err?.message || err);
+  }
+
+  return { ww3File, currentsFile };
+}
+
+function parseIncoisTimeseriesCsv(csvText) {
+  if (!csvText || typeof csvText !== 'string') return null;
+  const rows = csvText.split('\n').filter(r => r && !r.startsWith('#')).slice(1);
+  if (!rows.length) return null;
+
+  const nowMs = Date.now();
+  let closestVal = null;
+  let minDiff = Infinity;
+
+  for (const row of rows) {
+    const parts = row.split(',');
+    if (parts.length < 2) continue;
+    const timeStr = parts[0].trim();
+    const val = parseFloat(parts[1].trim());
+    if (isNaN(val) || parts[1].trim() === 'null') continue;
+
+    const rowMs = new Date(timeStr).getTime();
+    if (isNaN(rowMs)) continue;
+    const diff = Math.abs(rowMs - nowMs);
+    if (diff < minDiff) {
+      minDiff = diff;
+      closestVal = val;
+    }
+  }
+  return closestVal;
+}
+
+async function fetchIncoisLayer(baseUrl, layer, lat, lng, signal) {
+  try {
+    const url = `${baseUrl}?REQUEST=GetTimeseries&LAYERS=${layer}&QUERY_LAYERS=${layer}&BBOX=${lng},${lat},${lng},${lat}&SRS=CRS:84&FEATURE_COUNT=5&HEIGHT=1&WIDTH=1&X=0&Y=0&ELEVATION=0&VERSION=1.1.1&INFO_FORMAT=text/csv`;
+    const res = await fetch(url, { signal });
+    if (!res.ok) return null;
+    const csv = await res.text();
+    return parseIncoisTimeseriesCsv(csv);
+  } catch {
+    return null;
+  }
+}
+
+async function fetchStationOsf(station, files, nowIso) {
+  if (!station || !Number.isFinite(station.lat) || !Number.isFinite(station.lng)) return null;
+
+  const ww3Base = `https://incois.gov.in/thredds/wms/osf/ww3/${files.ww3File}`;
+  const curBase = `https://incois.gov.in/thredds/wms/osf/currents/${files.currentsFile}`;
+  const targetLat = Number.isFinite(station.osfLat) ? station.osfLat : station.lat;
+  const targetLng = Number.isFinite(station.osfLng) ? station.osfLng : station.lng;
+  const offLng = targetLng > 78 ? targetLng + 0.15 : targetLng - 0.15;
+  const curLng = targetLng > 78 ? targetLng + 0.25 : targetLng - 0.25;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000);
+
+  try {
+    const queryWithFallback = async (base, layer, primaryLng, fallbackLng) => {
+      let val = await fetchIncoisLayer(base, layer, targetLat, primaryLng, controller.signal);
+      if (val === null && fallbackLng !== null && fallbackLng !== primaryLng) {
+        val = await fetchIncoisLayer(base, layer, targetLat, fallbackLng, controller.signal);
+      }
+      return val;
+    };
+
+    const [rawHs, rawWindMag, rawWindDir, rawSwellHs, rawSwellTp, rawCur] = await Promise.all([
+      queryWithFallback(ww3Base, 'HS', targetLng, offLng),
+      queryWithFallback(ww3Base, 'UWND:VWND-mag', targetLng, offLng),
+      queryWithFallback(ww3Base, 'MWD', targetLng, offLng),
+      queryWithFallback(ww3Base, 'PHS01', targetLng, offLng),
+      queryWithFallback(ww3Base, 'PTP01', targetLng, offLng),
+      queryWithFallback(curBase, 'CURRENT', curLng, targetLng)
+    ]);
+
+    const hasAny = rawHs !== null || rawWindMag !== null || rawCur !== null;
+    if (!hasAny) return null;
+
+    return {
+      waveHs: rawHs,
+      windKmh: rawWindMag !== null ? Math.round(rawWindMag * 3.6) : null,
+      windKnots: rawWindMag !== null ? (rawWindMag * 1.94384).toFixed(1) : null,
+      windDir: rawWindDir !== null ? degreesToCardinal(rawWindDir) : null,
+      windDeg: rawWindDir,
+      swellHs: rawSwellHs,
+      swellTp: rawSwellTp,
+      currentMs: rawCur,
+      isLive: true,
+      source: 'INCOIS-OSF',
+      updatedAt: nowIso
+    };
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
 
 // Canonical mapping from Ocean Watch station ID to official INCOIS PAT station region
 // Only genuine alternate spellings / suffixes are mapped. Stations without dedicated PAT gauges use their own name.
@@ -214,46 +369,80 @@ async function main() {
     }
   }
 
-  // Fast-path: Skip network fetch if tides.json already has today's 24-hour astronomical predictions
+  // Fast-path: Skip network fetch if both PAT (today's date) and OSF (<30m old) are fresh
   const hasValidStations = Boolean(existingData?.stations && Object.keys(existingData.stations).length > 0);
-  if (!force && existingData?.date === todayStr && hasValidStations) {
-    console.log(`[PAT] Tide predictions for date ${todayStr} already present (${existingData.totalStations || Object.keys(existingData.stations).length} stations); skipping network fetch.`);
+  const needPat = force || existingData?.date !== todayStr || !hasValidStations;
+  const osfAgeMs = existingData?.osfUpdatedAt ? (Date.now() - new Date(existingData.osfUpdatedAt).getTime()) : Number.POSITIVE_INFINITY;
+  const needOsf = force || !Number.isFinite(osfAgeMs) || osfAgeMs >= OSF_MAX_AGE_MS;
+
+  if (!needPat && !needOsf) {
+    console.log(`[PAT] Tide predictions for ${todayStr} and OSF telemetry are fresh; skipping network fetch.`);
     return;
   }
 
-  console.log(`[PAT] Ingesting 24-hour PAT data for current date: ${todayStr} (to ${nextStr})...`);
-
-  // Extract unique valid PAT regions to fetch (27 official ports)
   const stationEntries = Object.entries(STATION_PAT_MAPPING);
-  const uniqueRegions = [...new Set(stationEntries.map(([, info]) => info.region).filter(Boolean))];
-  console.log(`[PAT] Discovered ${uniqueRegions.length} official PAT regions across ${stationEntries.length} coastal stations.`);
-
   const regionCache = new Map();
-  const queue = [...uniqueRegions];
-  const concurrency = 4;
-  let successCount = 0;
-  let failCount = 0;
 
-  async function worker() {
-    while (queue.length > 0) {
-      const region = queue.shift();
-      try {
-        const data = await fetchPatRegion(region, todayStr, nextStr);
-        regionCache.set(region, data);
-        successCount++;
-        console.log(`[PAT] ✓ ${region}: ${data.events.length} events, ${data.series.length} series points`);
-      } catch (err) {
-        failCount++;
-        console.error(`[PAT] ✗ ${region} failed:`, err.message);
+  if (needPat) {
+    console.log(`[PAT] Ingesting 24-hour PAT data for current date: ${todayStr} (to ${nextStr})...`);
+
+    // Extract unique valid PAT regions to fetch (27 official ports)
+    const uniqueRegions = [...new Set(stationEntries.map(([, info]) => info.region).filter(Boolean))];
+    console.log(`[PAT] Discovered ${uniqueRegions.length} official PAT regions across ${stationEntries.length} coastal stations.`);
+
+    const queue = [...uniqueRegions];
+    const concurrency = 4;
+    let successCount = 0;
+    let failCount = 0;
+
+    async function worker() {
+      while (queue.length > 0) {
+        const region = queue.shift();
+        try {
+          const data = await fetchPatRegion(region, todayStr, nextStr);
+          regionCache.set(region, data);
+          successCount++;
+          console.log(`[PAT] ✓ ${region}: ${data.events.length} events, ${data.series.length} series points`);
+        } catch (err) {
+          failCount++;
+          console.error(`[PAT] ✗ ${region} failed:`, err.message);
+        }
       }
     }
+
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+    console.log(`[PAT] Fetch phase complete: ${successCount} succeeded, ${failCount} failed.`);
+  } else {
+    console.log(`[PAT] Tide predictions for date ${todayStr} already present; refreshing OSF telemetry only.`);
   }
 
-  await Promise.all(Array.from({ length: concurrency }, () => worker()));
-  console.log(`[PAT] Fetch phase complete: ${successCount} succeeded, ${failCount} failed.`);
+  // Fetch INCOIS THREDDS OSF marine telemetry server-side (avoids browser CORS blocks)
+  const osfCache = new Map();
+  let osfSuccessCount = 0;
+  const nowIso = new Date().toISOString();
+
+  if (needOsf) {
+    const stationCoords = loadStationCoordinates();
+    const files = await getIncoisModelFileNames();
+    const osfQueue = stationEntries.map(([id]) => stationCoords[id]).filter(Boolean);
+    const osfConcurrency = 6;
+
+    async function osfWorker() {
+      while (osfQueue.length > 0) {
+        const st = osfQueue.shift();
+        const osf = await fetchStationOsf(st, files, nowIso);
+        if (osf) {
+          osfCache.set(st.id, osf);
+          osfSuccessCount++;
+        }
+      }
+    }
+
+    await Promise.all(Array.from({ length: osfConcurrency }, () => osfWorker()));
+    console.log(`[OSF] THREDDS telemetry fetch complete: ${osfSuccessCount}/${stationEntries.length} stations.`);
+  }
 
   // Build lightweight stations dictionary
-  const nowIso = new Date().toISOString();
   const stationsOutput = {};
 
   for (const [id, info] of stationEntries) {
@@ -264,6 +453,7 @@ async function main() {
     const existingMatchesRegion = Boolean(info.region && existing?.patRegion === info.region);
     const events = hasNewData ? patData.events : (existingMatchesRegion ? (existing.events || []) : []);
     const series = hasNewData ? patData.series : (existingMatchesRegion ? (existing.series || []) : []);
+    const osf = osfCache.get(id) || existing.osf || null;
 
     stationsOutput[id] = {
       id,
@@ -273,13 +463,14 @@ async function main() {
       hasData: events.length > 0 || series.length > 0,
       events,
       series,
+      osf,
       updatedAt: hasNewData ? nowIso : (existingMatchesRegion ? (existing.updatedAt || nowIso) : nowIso)
     };
   }
 
-  // Check if events, series, or date have actually changed compared to existingData
+  // Check if events, series, OSF, or date have actually changed compared to existingData
   let tidesChanged = false;
-  if (!existingData || !existingData.stations || existingData.date !== todayStr) {
+  if (!existingData || !existingData.stations || existingData.date !== todayStr || osfSuccessCount > 0) {
     tidesChanged = true;
   } else {
     for (const [id, st] of Object.entries(stationsOutput)) {
@@ -297,12 +488,13 @@ async function main() {
   }
 
   if (!tidesChanged && fs.existsSync(targetPath)) {
-    console.log(`[PAT] No tide prediction changes detected for ${todayStr}; skipping write.`);
+    console.log(`[PAT] No tide prediction or OSF changes detected for ${todayStr}; skipping write.`);
     return;
   }
 
   const outputPayload = {
-    updatedAt: nowIso,
+    updatedAt: needPat ? nowIso : (existingData.updatedAt || nowIso),
+    osfUpdatedAt: osfSuccessCount > 0 ? nowIso : (existingData.osfUpdatedAt || null),
     date: todayStr,
     source: 'INCOIS Predicted & Actual Tide (PAT) / Survey of India',
     sourceUrl: 'https://incois.gov.in/oceanservices/PAT/index.html',

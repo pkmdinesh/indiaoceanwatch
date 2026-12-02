@@ -698,6 +698,7 @@ NATIONAL_TIDE_STATIONS.forEach(function (p) {
 var patTidesCache = null;
 var patTidesFetchPromise = null;
 var patTidesLastFetchedAt = 0;
+var patTidesAttempted = false;
 
 function loadPatTidesData(force = false) {
   const now = Date.now();
@@ -715,11 +716,14 @@ function loadPatTidesData(force = false) {
     .then(function (data) {
       patTidesCache = data;
       patTidesLastFetchedAt = Date.now();
+      patTidesAttempted = true;
+      portLiveOsfCache = {};
       renderPortTideCard();
       return data;
     })
     .catch(function (err) {
       console.warn('[PortTides] Official PAT data unavailable:', err?.message);
+      patTidesAttempted = true;
       if (!patTidesCache) {
         patTidesCache = null;
         renderPortTideCard();
@@ -1096,175 +1100,50 @@ function degreesToCardinal(deg) {
   return cardinals[idx];
 }
 
-// In-memory cache for live INCOIS OSF forecasts (30-minute validity)
+// In-memory cache for INCOIS OSF forecasts (populated from data/tides.json)
 var portLiveOsfCache = {};
 var portLiveWindCache = portLiveOsfCache; // Backward compatibility alias
-var incoisModelFilesCache = null;
-var incoisModelFilesPromise = null;
 
-// Dynamically discover active INCOIS THREDDS netCDF model files
-async function getIncoisModelFileNames() {
-  const now = Date.now();
-  if (incoisModelFilesCache && (now - incoisModelFilesCache.timestamp < 30 * 60 * 1000)) {
-    return incoisModelFilesCache;
-  }
-  if (incoisModelFilesPromise) return incoisModelFilesPromise;
-
-  incoisModelFilesPromise = (async () => {
-    // Default fallback based on current/yesterday date
-    const d = new Date();
-    d.setDate(d.getDate() - 1);
-    const yyyymmdd = d.toISOString().slice(0, 10).replace(/-/g, '');
-    let ww3File = `rsmc_combined_ww3_${yyyymmdd}.nc`;
-    let currentsFile = `CURRENTS_NIO_${yyyymmdd}.nc`;
-
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
-      const [ww3Res, curRes] = await Promise.allSettled([
-        fetch('https://incois.gov.in/thredds/catalog/osf/ww3/catalog.html', { signal: controller.signal }),
-        fetch('https://incois.gov.in/thredds/catalog/osf/currents/catalog.html', { signal: controller.signal })
-      ]);
-      clearTimeout(timeoutId);
-
-      if (ww3Res.status === 'fulfilled' && ww3Res.value.ok) {
-        const text = await ww3Res.value.text();
-        const matches = text.match(/rsmc_combined_ww3_(\d{8})\.nc/g);
-        if (matches && matches.length) ww3File = matches[matches.length - 1];
-      }
-      if (curRes.status === 'fulfilled' && curRes.value.ok) {
-        const text = await curRes.value.text();
-        const matches = text.match(/CURRENTS_NIO_(\d{8})\.nc/g);
-        if (matches && matches.length) currentsFile = matches[matches.length - 1];
-      }
-    } catch (err) {
-      console.warn('[PortTides] Catalog discovery fallback:', err?.message);
-    }
-
-    incoisModelFilesCache = { ww3File, currentsFile, timestamp: Date.now() };
-    return incoisModelFilesCache;
-  })();
-
-  return incoisModelFilesPromise;
-}
-
-// Parse single-layer GetTimeseries CSV returned by INCOIS THREDDS WMS
-function parseIncoisTimeseriesCsv(csvText) {
-  if (!csvText || typeof csvText !== 'string') return null;
-  const rows = csvText.split('\n').filter(r => r && !r.startsWith('#')).slice(1);
-  if (!rows.length) return null;
-
-  const nowMs = Date.now();
-  let closestVal = null;
-  let minDiff = Infinity;
-
-  for (const row of rows) {
-    const parts = row.split(',');
-    if (parts.length < 2) continue;
-    const timeStr = parts[0].trim();
-    const val = parseFloat(parts[1].trim());
-    if (isNaN(val) || parts[1].trim() === 'null') continue;
-
-    const rowMs = new Date(timeStr).getTime();
-    if (isNaN(rowMs)) continue;
-    const diff = Math.abs(rowMs - nowMs);
-    if (diff < minDiff) {
-      minDiff = diff;
-      closestVal = val;
-    }
-  }
-  return closestVal;
-}
-
-// Fetch a single layer from INCOIS THREDDS GetTimeseries endpoint
-async function fetchIncoisLayer(baseUrl, layer, lat, lng, signal) {
-  try {
-    const url = `${baseUrl}?REQUEST=GetTimeseries&LAYERS=${layer}&QUERY_LAYERS=${layer}&BBOX=${lng},${lat},${lng},${lat}&SRS=CRS:84&FEATURE_COUNT=5&HEIGHT=1&WIDTH=1&X=0&Y=0&ELEVATION=0&VERSION=1.1.1&INFO_FORMAT=text/csv`;
-    const res = await fetch(url, { signal, cache: 'default' });
-    if (!res.ok) return null;
-    const csv = await res.text();
-    return parseIncoisTimeseriesCsv(csv);
-  } catch {
-    return null;
-  }
-}
-
-// Fetch official live INCOIS OSF numerical model data (Wave, Wind, Swell, Currents)
+// Read official INCOIS OSF numerical model data (Wave, Wind, Swell, Currents) from ingested data/tides.json
+// Direct browser fetches to incois.gov.in/thredds are blocked by missing CORS headers;
+// THREDDS polling is performed server-side in scripts/update-tides.mjs.
 async function fetchLivePortOsf(port) {
-  if (!port || !Number.isFinite(port.lat) || !Number.isFinite(port.lng)) return;
+  if (!port || !Number.isFinite(port.lat) || !Number.isFinite(port.lng)) return null;
   const cached = portLiveOsfCache[port.id];
   const now = Date.now();
-  if (cached && (now - cached.timestamp < 30 * 60 * 1000)) return cached;
+  if (cached && (now - cached.timestamp < 15 * 60 * 1000)) return cached;
 
   try {
-    const files = await getIncoisModelFileNames();
-    const ww3Base = `https://incois.gov.in/thredds/wms/osf/ww3/${files.ww3File}`;
-    const curBase = `https://incois.gov.in/thredds/wms/osf/currents/${files.currentsFile}`;
-
-    const targetLat = Number.isFinite(port.osfLat) ? port.osfLat : port.lat;
-    const targetLng = Number.isFinite(port.osfLng) ? port.osfLng : port.lng;
-
-    // Offshore seaward adjustment for nearshore cells affected by land masks
-    const offLng = targetLng > 78 ? targetLng + 0.15 : targetLng - 0.15;
-    const curLng = targetLng > 78 ? targetLng + 0.25 : targetLng - 0.25;
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-    const queryWithFallback = async (base, layer, primaryLng, fallbackLng) => {
-      let val = await fetchIncoisLayer(base, layer, targetLat, primaryLng, controller.signal);
-      if (val === null && fallbackLng !== null && fallbackLng !== primaryLng) {
-        val = await fetchIncoisLayer(base, layer, targetLat, fallbackLng, controller.signal);
-      }
-      return val;
-    };
-
-    const [rawHs, rawWindMag, rawWindDir, rawSwellHs, rawSwellTp, rawCur] = await Promise.all([
-      queryWithFallback(ww3Base, 'HS', targetLng, offLng),
-      queryWithFallback(ww3Base, 'UWND:VWND-mag', targetLng, offLng),
-      queryWithFallback(ww3Base, 'MWD', targetLng, offLng),
-      queryWithFallback(ww3Base, 'PHS01', targetLng, offLng),
-      queryWithFallback(ww3Base, 'PTP01', targetLng, offLng),
-      queryWithFallback(curBase, 'CURRENT', curLng, targetLng)
-    ]);
-
-    clearTimeout(timeoutId);
-
-    const hasAny = rawHs !== null || rawWindMag !== null || rawCur !== null;
-    if (hasAny) {
-      const windKmh = rawWindMag !== null ? Math.round(rawWindMag * 3.6) : null;
-      const windKnots = rawWindMag !== null ? (rawWindMag * 1.94384).toFixed(1) : null;
-      const windDir = rawWindDir !== null ? degreesToCardinal(rawWindDir) : null;
-
+    const data = patTidesCache || await loadPatTidesData();
+    const osf = data?.stations?.[port.id]?.osf;
+    if (osf && osf.isLive) {
       const entry = {
-        waveHs: rawHs,
-        windKmh: windKmh,
-        windKnots: windKnots,
-        windDir: windDir,
-        windDeg: rawWindDir,
-        swellHs: rawSwellHs,
-        swellTp: rawSwellTp,
-        currentMs: rawCur,
+        waveHs: typeof osf.waveHs === 'number' ? osf.waveHs : null,
+        windKmh: typeof osf.windKmh === 'number' ? osf.windKmh : null,
+        windKnots: osf.windKnots ?? null,
+        windDir: osf.windDir || null,
+        windDeg: typeof osf.windDeg === 'number' ? osf.windDeg : null,
+        swellHs: typeof osf.swellHs === 'number' ? osf.swellHs : null,
+        swellTp: typeof osf.swellTp === 'number' ? osf.swellTp : null,
+        currentMs: typeof osf.currentMs === 'number' ? osf.currentMs : null,
         isLive: true,
-        source: 'INCOIS-OSF',
+        source: osf.source || 'INCOIS-OSF',
         timestamp: now
       };
-
       portLiveOsfCache[port.id] = entry;
-
       if (selectedPortId === port.id) {
         updatePortWindDisplay(port, entry);
       }
       return entry;
-    } else {
-      const fallbackEntry = { isLive: false, unavailable: true, timestamp: now };
-      portLiveOsfCache[port.id] = fallbackEntry;
-      if (selectedPortId === port.id) {
-        updatePortWindDisplay(port, fallbackEntry);
-      }
+    }
+
+    const fallbackEntry = { isLive: false, unavailable: true, timestamp: now };
+    portLiveOsfCache[port.id] = fallbackEntry;
+    if (selectedPortId === port.id) {
+      updatePortWindDisplay(port, fallbackEntry);
     }
   } catch (err) {
-    console.warn(`[PortTides] Live INCOIS OSF forecast unavailable for ${port.name}:`, err?.message);
+    console.warn(`[PortTides] INCOIS OSF snapshot unavailable for ${port.name}:`, err?.message);
     const fallbackEntry = { isLive: false, unavailable: true, timestamp: now };
     portLiveOsfCache[port.id] = fallbackEntry;
     if (selectedPortId === port.id) {
@@ -1423,10 +1302,11 @@ function renderPortTideCard() {
     }
   }
 
-  // 3. Render Wind, Sea State & Moon Phase (using cached live INCOIS OSF forecast or triggering fetch)
-  const cachedOsf = portLiveOsfCache[port.id];
+  // 3. Render Wind, Sea State & Moon Phase (from ingested data/tides.json OSF telemetry)
+  const snapshotOsf = patTidesCache?.stations?.[port.id]?.osf;
+  const cachedOsf = portLiveOsfCache[port.id] || (snapshotOsf?.isLive ? snapshotOsf : ((patTidesCache || patTidesAttempted) ? { isLive: false, unavailable: true } : null));
   updatePortWindDisplay(port, cachedOsf);
-  if (!cachedOsf || (Date.now() - cachedOsf.timestamp > 30 * 60 * 1000)) {
+  if (!portLiveOsfCache[port.id] && patTidesCache) {
     void fetchLivePortOsf(port);
   }
 

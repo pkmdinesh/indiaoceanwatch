@@ -193,7 +193,7 @@ function renderLockedLandingCenterBar() {
       </div>
     `).join('');
   } else {
-    messagesHtml = `<div class="pfz-no-msg">ℹ️ ${escapeHtml(globalThis.i18n?.t('pfz.no_line_issued', 'No active PFZ line issued today for'))} ${escapeHtml(globalThis.i18n?.translateLandingCenterName(locked.name, locked.sector) || titleCase(locked.name))}.</div>`;
+    messagesHtml = `<div class="pfz-no-msg">ℹ️ ${escapeHtml(globalThis.i18n?.t('pfz.no_line_issued', 'No active PFZ line issued today for') || 'No active PFZ line issued today for')} ${escapeHtml(globalThis.i18n?.translateLandingCenterName(locked.name, locked.sector) || titleCase(locked.name))}.</div>`;
   }
 
   banner.hidden = false;
@@ -208,8 +208,8 @@ function renderLockedLandingCenterBar() {
           </div>
         </div>
         <div class="locked-actions">
-          <button type="button" class="pfz-open-compass-btn" onclick="locateLockedPfzCompass();">${escapeHtml(openCompassLbl)}</button>
-          <button type="button" class="pfz-unlock-btn" onclick="unlockLandingCenter();" title="${escapeHtml(unlockLbl)}">${escapeHtml(unlockLbl)}</button>
+          <button type="button" class="pfz-open-compass-btn">${escapeHtml(openCompassLbl)}</button>
+          <button type="button" class="pfz-unlock-btn" title="${escapeHtml(unlockLbl)}">${escapeHtml(unlockLbl)}</button>
         </div>
       </div>
       <div class="pfz-locked-content">
@@ -217,6 +217,10 @@ function renderLockedLandingCenterBar() {
       </div>
     </div>
   `;
+  const compassBtn = banner.querySelector('.pfz-open-compass-btn');
+  if (compassBtn) compassBtn.addEventListener('click', locateLockedPfzCompass);
+  const unlockBtn = banner.querySelector('.pfz-unlock-btn');
+  if (unlockBtn) unlockBtn.addEventListener('click', unlockLandingCenter);
 }
 
 function renderPfzLandingCenters(sector) {
@@ -314,7 +318,7 @@ function renderPfzMessages(center, sectorName) {
       </div>
     `).join('');
   } else {
-    messagesHtml = `<div class="pfz-no-msg">${escapeHtml(globalThis.i18n?.t('pfz.no_line_issued', 'No active PFZ line issued for'))} ${escapeHtml(translatedCenter)}.</div>`;
+    messagesHtml = `<div class="pfz-no-msg">${escapeHtml(globalThis.i18n?.t('pfz.no_line_issued', 'No active PFZ line issued for') || 'No active PFZ line issued for')} ${escapeHtml(translatedCenter)}.</div>`;
   }
 
   headerRow.innerHTML = `
@@ -699,12 +703,13 @@ async function locateUserPfzCompass() {
         <div class="pfz-compass-card">
           <span class="pfz-compass-icon">🔒</span>
           <div class="pfz-compass-body">
-            <strong>Nearest PFZ line from ${titleCase(locked.name)}</strong>
-            <span>${titleCase(locked.name)} (${titleCase(locked.sectorName)}) ➔ Heading ${nav.bearingDeg}° ${nav.cardinal} · ${nav.distanceNm} NM (${nav.distanceKm} km)</span>
+            <strong>Nearest PFZ line from ${escapeHtml(titleCase(locked.name))}</strong>
+            <span>${escapeHtml(titleCase(locked.name))} (${escapeHtml(titleCase(locked.sectorName))}) ➔ Heading ${escapeHtml(nav.bearingDeg)}° ${escapeHtml(nav.cardinal)} · ${escapeHtml(nav.distanceNm)} NM (${escapeHtml(nav.distanceKm)} km)</span>
           </div>
-          <button type="button" class="pfz-open-compass-btn" onclick="openPfzCompassModal();">🧭 Compass</button>
+          <button type="button" class="pfz-open-compass-btn">🧭 Compass</button>
         </div>
       `;
+      banner.querySelector('.pfz-open-compass-btn')?.addEventListener('click', openPfzCompassModal);
     }
     return;
   }
@@ -766,11 +771,12 @@ async function locateUserPfzCompass() {
               <span class="pfz-compass-icon">📍</span>
               <div class="pfz-compass-body">
                 <strong>Nearest FLC from your GPS location</strong>
-                <span>${titleCase(nearestFlc.name)} (${titleCase(nearestFlc.sectorName)}) · Heading ${nearestFlc.bearingDeg}° ${nearestFlc.cardinal} · ${nearestFlc.distanceNm} NM (${nearestFlc.distanceKm} km)</span>
+                <span>${escapeHtml(titleCase(nearestFlc.name))} (${escapeHtml(titleCase(nearestFlc.sectorName))}) · Heading ${escapeHtml(nearestFlc.bearingDeg)}° ${escapeHtml(nearestFlc.cardinal)} · ${escapeHtml(nearestFlc.distanceNm)} NM (${escapeHtml(nearestFlc.distanceKm)} km)</span>
               </div>
-              <button type="button" class="pfz-open-compass-btn" onclick="openPfzCompassModal();">🧭 Compass</button>
+              <button type="button" class="pfz-open-compass-btn">🧭 Compass</button>
             </div>
           `;
+          banner.querySelector('.pfz-open-compass-btn')?.addEventListener('click', openPfzCompassModal);
         }
       } else {
         const nav = await findClosestPfzNavigationalTarget(userLat, userLon);
@@ -783,11 +789,12 @@ async function locateUserPfzCompass() {
               <span class="pfz-compass-icon">🧭</span>
               <div class="pfz-compass-body">
                 <strong>Nearest FLC from your GPS location</strong>
-                <span>Heading ${nav.bearingDeg}° ${nav.cardinal} · ${nav.distanceNm} NM (${nav.distanceKm} km)</span>
+                <span>Heading ${escapeHtml(nav.bearingDeg)}° ${escapeHtml(nav.cardinal)} · ${escapeHtml(nav.distanceNm)} NM (${escapeHtml(nav.distanceKm)} km)</span>
               </div>
-              <button type="button" class="pfz-open-compass-btn" onclick="openPfzCompassModal();">🧭 Compass</button>
+              <button type="button" class="pfz-open-compass-btn">🧭 Compass</button>
             </div>
           `;
+          banner.querySelector('.pfz-open-compass-btn')?.addEventListener('click', openPfzCompassModal);
         }
       }
     },
