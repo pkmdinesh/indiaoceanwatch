@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-11T18:31:17.499Z",
-  "osfUpdatedAt": "2026-12-12T03:45:43.533Z",
+  "osfUpdatedAt": "2026-12-12T04:30:42.876Z",
   "date": "2026-12-12",
   "source": "INCOIS Predicted & Actual Tide (PAT) / Survey of India",
   "sourceUrl": "https://incois.gov.in/oceanservices/PAT/index.html",
@@ -15,19 +15,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.30117267370224,
-        "windKmh": 9,
-        "windKnots": "4.6",
+        "waveHs": 0.3063323497772217,
+        "windKmh": 12,
+        "windKnots": "6.5",
         "windDir": "SW",
-        "windDeg": 220.05289858037776,
-        "swellHs": 0.2941865921020508,
-        "swellTp": 16.871591567993164,
+        "windDeg": 220.2482146024704,
+        "swellHs": 0.2968437969684601,
+        "swellTp": 16.38729476928711,
         "currentMs": 0.00930047028309785,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "aeri": {
       "id": "aeri",
@@ -38,19 +38,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.5040711164474481,
-        "windKmh": 13,
-        "windKnots": "7.1",
-        "windDir": "NNW",
-        "windDeg": 333.68538496711034,
-        "swellHs": 0.2890999317169189,
-        "swellTp": 17.795855712890624,
+        "waveHs": 0.5185001969337457,
+        "windKmh": 14,
+        "windKnots": "7.7",
+        "windDir": "NW",
+        "windDeg": 318.94875747507257,
+        "swellHs": 0.32934753894805896,
+        "swellTp": 17.689673614501956,
         "currentMs": 0.43272193374751405,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "agatt": {
       "id": "agatt",
@@ -61,19 +61,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 1.2468057870864877,
-        "windKmh": 16,
-        "windKnots": "8.4",
+        "waveHs": 1.2490957975387582,
+        "windKmh": 17,
+        "windKnots": "9.2",
         "windDir": "S",
-        "windDeg": 183.07998353784734,
-        "swellHs": 0.9915576577186589,
-        "swellTp": 14.624535560607912,
+        "windDeg": 182.17180414633316,
+        "swellHs": 0.9814051985740666,
+        "swellTp": 14.686474800109863,
         "currentMs": 0.20848574435727402,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "astra": {
       "id": "astra",
@@ -84,19 +84,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.3816925585269928,
-        "windKmh": 8,
-        "windKnots": "4.4",
+        "waveHs": 0.38387641310691833,
+        "windKmh": 9,
+        "windKnots": "4.7",
         "windDir": "SSE",
-        "windDeg": 163.2319157773798,
-        "swellHs": 0.26380178332328796,
-        "swellTp": 10.06436538696289,
+        "windDeg": 162.56987246600065,
+        "swellHs": 0.26850831508636475,
+        "swellTp": 13.137517929077148,
         "currentMs": 0.6003066035163381,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "bahab": {
       "id": "bahab",
@@ -107,19 +107,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.1441071778535843,
-        "windKmh": 10,
-        "windKnots": "5.3",
+        "waveHs": 0.1429041475057602,
+        "windKmh": 8,
+        "windKnots": "4.2",
         "windDir": "SE",
-        "windDeg": 135.90192838148636,
-        "swellHs": 0.10101629793643951,
-        "swellTp": 10.177193641662598,
+        "windDeg": 133.53791323575106,
+        "swellHs": 0.10400023311376572,
+        "swellTp": 13.158831596374512,
         "currentMs": 0.09018881947962401,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "beyp": {
       "id": "beyp",
@@ -252,17 +252,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.5700045824050903,
+        "waveHs": 0.5716411471366882,
         "windKmh": 5,
         "windKnots": "2.9",
         "windDir": "SW",
-        "windDeg": 235.87084049528295,
-        "swellHs": 0.4943488538265228,
-        "swellTp": 14.683186531066895,
+        "windDeg": 234.86627128991213,
+        "swellHs": 0.48312366008758545,
+        "swellTp": 14.55305004119873,
         "currentMs": 0.0415602018479679,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -275,19 +275,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 1.4230517625808667,
-        "windKmh": 22,
-        "windKnots": "11.9",
+        "waveHs": 1.4896926164627025,
+        "windKmh": 21,
+        "windKnots": "11.3",
         "windDir": "SSW",
-        "windDeg": 198.28073911233363,
-        "swellHs": 1.1775598287582347,
-        "swellTp": 12.804864883422802,
+        "windDeg": 198.8359268253498,
+        "swellHs": 1.2453223228454533,
+        "swellTp": 16.146578216552733,
         "currentMs": 0.29804482134865723,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "carn": {
       "id": "carn",
@@ -420,17 +420,17 @@
         }
       ],
       "osf": {
-        "waveHs": 1.339196820259091,
-        "windKmh": 21,
-        "windKnots": "11.1",
+        "waveHs": 1.4307905149459796,
+        "windKmh": 22,
+        "windKnots": "12.0",
         "windDir": "SSW",
-        "windDeg": 207.81936940279837,
-        "swellHs": 1.0686058378219554,
-        "swellTp": 17.314886627197275,
+        "windDeg": 207.52406837289948,
+        "swellHs": 1.1524349117278994,
+        "swellTp": 16.346496200561532,
         "currentMs": 0.47765650390317066,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -565,17 +565,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.564548909664154,
-        "windKmh": 10,
-        "windKnots": "5.3",
+        "waveHs": 0.5474749207496643,
+        "windKmh": 12,
+        "windKnots": "6.7",
         "windDir": "E",
-        "windDeg": 94.12106102163142,
-        "swellHs": 0.14118024706840515,
-        "swellTp": 15.013022422790527,
+        "windDeg": 94.73808418620717,
+        "swellHs": 0.16824223101139069,
+        "swellTp": 14.579846382141113,
         "currentMs": 0.4113154054932047,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -588,19 +588,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 1.0457426309585571,
-        "windKmh": 11,
-        "windKnots": "5.9",
+        "waveHs": 1.0676766633987427,
+        "windKmh": 15,
+        "windKnots": "7.9",
         "windDir": "SSW",
-        "windDeg": 195.01891136169434,
-        "swellHs": 0.7940671443939209,
-        "swellTp": 14.544506072998047,
+        "windDeg": 191.4415302059867,
+        "swellHs": 0.8117331266403198,
+        "swellTp": 14.583993911743164,
         "currentMs": 0.16515386613035568,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "coch": {
       "id": "coch",
@@ -733,17 +733,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.4261745810508728,
-        "windKmh": 7,
-        "windKnots": "3.8",
+        "waveHs": 0.42681238055229187,
+        "windKmh": 5,
+        "windKnots": "2.5",
         "windDir": "SW",
-        "windDeg": 230.03696273673665,
-        "swellHs": 0.2745150029659271,
-        "swellTp": 15.017010688781738,
+        "windDeg": 232.21176217902791,
+        "swellHs": 0.27556508779525757,
+        "swellTp": 14.821884155273438,
         "currentMs": 0.20119979042669886,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -756,19 +756,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.24571633338928223,
-        "windKmh": 10,
-        "windKnots": "5.3",
+        "waveHs": 0.2438306361436844,
+        "windKmh": 11,
+        "windKnots": "6.0",
         "windDir": "WSW",
-        "windDeg": 258.5927864638242,
-        "swellHs": 0.23200233280658722,
-        "swellTp": 16.659778594970703,
+        "windDeg": 257.4915637346831,
+        "swellHs": 0.2308344542980194,
+        "swellTp": 16.300634384155273,
         "currentMs": 0.0034299117935057423,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "dham": {
       "id": "dham",
@@ -901,17 +901,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.013785433024168015,
-        "windKmh": 9,
-        "windKnots": "4.7",
+        "waveHs": 0.013316434808075428,
+        "windKmh": 7,
+        "windKnots": "3.8",
         "windDir": "ESE",
-        "windDeg": 117.77422558177602,
-        "swellHs": 0.11141808629035801,
-        "swellTp": 10.177193641662598,
+        "windDeg": 115.80378510735252,
+        "swellHs": 0.11524116098880609,
+        "swellTp": 13.158831596374512,
         "currentMs": 0.0958849245159668,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -924,19 +924,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.013785433024168015,
-        "windKmh": 9,
-        "windKnots": "4.7",
+        "waveHs": 0.013316434808075428,
+        "windKmh": 7,
+        "windKnots": "3.8",
         "windDir": "ESE",
-        "windDeg": 117.77422558177602,
-        "swellHs": 0.11141808629035801,
-        "swellTp": 10.177193641662598,
+        "windDeg": 115.80378510735252,
+        "swellHs": 0.11524116098880609,
+        "swellTp": 13.158831596374512,
         "currentMs": 0.0958849245159668,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "enno": {
       "id": "enno",
@@ -947,19 +947,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.7287660241127017,
+        "waveHs": 0.70716667175293,
         "windKmh": 13,
-        "windKnots": "7.2",
-        "windDir": "E",
-        "windDeg": 100.74086601083923,
-        "swellHs": 0.19681806862354262,
-        "swellTp": 14.977863311767576,
+        "windKnots": "7.3",
+        "windDir": "ESE",
+        "windDeg": 103.15832636573091,
+        "swellHs": 0.2373839765787122,
+        "swellTp": 14.519620895385742,
         "currentMs": 0.41233961484585807,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "gard": {
       "id": "gard",
@@ -1092,17 +1092,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.23026125133037567,
+        "waveHs": 0.22749510407447815,
         "windKmh": 10,
-        "windKnots": "5.2",
+        "windKnots": "5.5",
         "windDir": "SSW",
-        "windDeg": 206.03297352790833,
-        "swellHs": 0.14096873998641968,
-        "swellTp": 10.345738410949707,
+        "windDeg": 205.7186244834553,
+        "swellHs": 0.14523322880268097,
+        "swellTp": 19.491958618164062,
         "currentMs": null,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -1237,17 +1237,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.3936416506767273,
-        "windKmh": 9,
-        "windKnots": "4.7",
+        "waveHs": 0.38038739562034607,
+        "windKmh": 10,
+        "windKnots": "5.4",
         "windDir": "S",
-        "windDeg": 170.666466626254,
-        "swellHs": 0.22157533466815948,
-        "swellTp": 10.082171440124512,
+        "windDeg": 170.33235896717417,
+        "swellHs": 0.22747574746608734,
+        "swellTp": 10.10926342010498,
         "currentMs": 0.3489221163768491,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -1260,19 +1260,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 2.2715602707862796,
-        "windKmh": 40,
-        "windKnots": "21.9",
+        "waveHs": 2.3798268651962218,
+        "windKmh": 43,
+        "windKnots": "23.4",
         "windDir": "ENE",
-        "windDeg": 72.8060345129536,
-        "swellHs": 1.812339801788324,
-        "swellTp": 35.261779403686525,
+        "windDeg": 69.89937325390915,
+        "swellHs": 1.889294750690454,
+        "swellTp": 34.33229064941406,
         "currentMs": 0.34015607369778844,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "jaig": {
       "id": "jaig",
@@ -1405,17 +1405,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.7210326790809631,
-        "windKmh": 9,
-        "windKnots": "4.6",
+        "waveHs": 0.7403052449226379,
+        "windKmh": 8,
+        "windKnots": "4.5",
         "windDir": "WSW",
-        "windDeg": 250.11971695856613,
-        "swellHs": 0.6078086495399475,
-        "swellTp": 16.223392486572266,
+        "windDeg": 248.4102827310562,
+        "swellHs": 0.639750063419342,
+        "swellTp": 15.662631034851074,
         "currentMs": 0.13987247807821038,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -1428,19 +1428,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.3505125343799591,
-        "windKmh": 14,
-        "windKnots": "7.6",
+        "waveHs": 0.339758038520813,
+        "windKmh": 11,
+        "windKnots": "6.2",
         "windDir": "SW",
-        "windDeg": 235.50837847319517,
-        "swellHs": 0.23158517479896545,
-        "swellTp": 17.853904724121094,
+        "windDeg": 230.43452463366768,
+        "swellHs": 0.23689231276512146,
+        "swellTp": 17.59543800354004,
         "currentMs": 0.10421700885336709,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "jnpt": {
       "id": "jnpt",
@@ -1451,19 +1451,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.446766197681427,
-        "windKmh": 16,
-        "windKnots": "8.4",
-        "windDir": "WSW",
-        "windDeg": 255.52760676904157,
-        "swellHs": 0.387629896402359,
-        "swellTp": 16.398910522460938,
+        "waveHs": 0.4613441228866577,
+        "windKmh": 18,
+        "windKnots": "9.7",
+        "windDir": "W",
+        "windDeg": 259.89128810438245,
+        "swellHs": 0.38404810428619385,
+        "swellTp": 16.164796829223633,
         "currentMs": 0.12578359180231571,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "kaki": {
       "id": "kaki",
@@ -1596,17 +1596,17 @@
         }
       ],
       "osf": {
-        "waveHs": 1.023084639228955e-8,
-        "windKmh": 7,
-        "windKnots": "3.6",
+        "waveHs": 7.151317316100858e-9,
+        "windKmh": 8,
+        "windKnots": "4.4",
         "windDir": "SSE",
         "windDeg": 156.9734053178267,
-        "swellHs": 0.13531839847564697,
-        "swellTp": 15.790051460266113,
+        "swellHs": 0.14957046508789062,
+        "swellTp": 15.811112403869629,
         "currentMs": 0.14248128062924975,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -1619,19 +1619,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 1.2911356687545776,
-        "windKmh": 13,
-        "windKnots": "7.2",
+        "waveHs": 1.2996771335601807,
+        "windKmh": 15,
+        "windKnots": "8.1",
         "windDir": "S",
-        "windDeg": 182.20906149257314,
-        "swellHs": 1.0948363542556763,
-        "swellTp": 14.630420684814453,
+        "windDeg": 181.29585027694702,
+        "swellHs": 1.0858837366104126,
+        "swellTp": 14.580562591552734,
         "currentMs": 0.23849401152781408,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "kand": {
       "id": "kand",
@@ -1764,17 +1764,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.1188289001584053,
-        "windKmh": 10,
-        "windKnots": "5.6",
-        "windDir": "NW",
-        "windDeg": 311.7986835674806,
+        "waveHs": 0.03268158435821533,
+        "windKmh": 4,
+        "windKnots": "2.1",
+        "windDir": "WSW",
+        "windDeg": 255.89554951949552,
         "swellHs": null,
         "swellTp": null,
         "currentMs": null,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -1787,19 +1787,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 1.096868634223938,
-        "windKmh": 31,
-        "windKnots": "16.6",
-        "windDir": "SSE",
-        "windDeg": 149.56193121996793,
-        "swellHs": 0.8134931325912476,
-        "swellTp": 13.429758071899414,
+        "waveHs": 1.1186569929122925,
+        "windKmh": 32,
+        "windKnots": "17.1",
+        "windDir": "SE",
+        "windDeg": 145.1975440979004,
+        "swellHs": 0.8142241835594177,
+        "swellTp": 13.256103515625,
         "currentMs": null,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "karw": {
       "id": "karw",
@@ -1932,17 +1932,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.40065962076188144,
-        "windKmh": 8,
-        "windKnots": "4.4",
-        "windDir": "WSW",
-        "windDeg": 237.93797460469332,
-        "swellHs": 0.3595702350139694,
-        "swellTp": 14.969319343566895,
+        "waveHs": 0.4024082720279794,
+        "windKmh": 6,
+        "windKnots": "3.2",
+        "windDir": "SW",
+        "windDeg": 236.12561328844583,
+        "swellHs": 0.366061657667168,
+        "swellTp": 14.903010368347168,
         "currentMs": 0.11236292724413761,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -2077,17 +2077,17 @@
         }
       ],
       "osf": {
-        "waveHs": 1.2322769165039062,
+        "waveHs": 1.2455915212631226,
         "windKmh": 15,
-        "windKnots": "8.0",
+        "windKnots": "8.3",
         "windDir": "S",
-        "windDeg": 175.54717215624723,
-        "swellHs": 0.9786680340766907,
-        "swellTp": 14.630481719970703,
+        "windDeg": 174.96236768635836,
+        "swellHs": 0.977400541305542,
+        "swellTp": 14.657798767089844,
         "currentMs": 0.17441585221454867,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -2222,17 +2222,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.7894359827041626,
-        "windKmh": 20,
-        "windKnots": "10.7",
+        "waveHs": 0.8022811412811279,
+        "windKmh": 16,
+        "windKnots": "8.5",
         "windDir": "SSW",
-        "windDeg": 200.8853013948961,
-        "swellHs": 0.6243476867675781,
-        "swellTp": 14.079930305480957,
+        "windDeg": 201.01762403141367,
+        "swellHs": 0.6364632844924927,
+        "swellTp": 13.386370658874512,
         "currentMs": 0.4280508703896365,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -2245,19 +2245,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.6074079871177672,
-        "windKmh": 5,
-        "windKnots": "2.9",
+        "waveHs": 0.5797430276870725,
+        "windKmh": 6,
+        "windKnots": "3.0",
         "windDir": "ESE",
-        "windDeg": 102.47036608782668,
-        "swellHs": 0.1138069406151767,
-        "swellTp": 15.790316581726076,
+        "windDeg": 103.37872982025132,
+        "swellHs": 0.13431826233863772,
+        "swellTp": 15.143627166748049,
         "currentMs": 0.2365379741236656,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "mach": {
       "id": "mach",
@@ -2268,19 +2268,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.41681909561157227,
-        "windKmh": 8,
-        "windKnots": "4.5",
+        "waveHs": 0.4108383059501648,
+        "windKmh": 10,
+        "windKnots": "5.3",
         "windDir": "ESE",
-        "windDeg": 122.32183391397649,
-        "swellHs": 0.18678303062915802,
-        "swellTp": 15.978137016296387,
+        "windDeg": 123.56423703106967,
+        "swellHs": 0.21760432422161102,
+        "swellTp": 15.71815299987793,
         "currentMs": 0.09311595009222233,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "marm": {
       "id": "marm",
@@ -2413,17 +2413,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.3356330096721649,
-        "windKmh": 9,
-        "windKnots": "4.8",
+        "waveHs": 0.34312278032302856,
+        "windKmh": 8,
+        "windKnots": "4.3",
         "windDir": "WSW",
-        "windDeg": 243.61586240204898,
-        "swellHs": 0.28462061285972595,
-        "swellTp": 15.074389457702637,
+        "windDeg": 243.0277705192566,
+        "swellHs": 0.2916983366012573,
+        "swellTp": 14.917258262634277,
         "currentMs": 0.036854612162186266,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -2436,19 +2436,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.532381026744837,
-        "windKmh": 15,
-        "windKnots": "8.3",
-        "windDir": "NNW",
-        "windDeg": 332.2182184598665,
-        "swellHs": 0.3538547182083085,
-        "swellTp": 17.773572998046877,
+        "waveHs": 0.5531384134292545,
+        "windKmh": 16,
+        "windKnots": "8.5",
+        "windDir": "NW",
+        "windDeg": 315.43819928494344,
+        "swellHs": 0.39505598545073983,
+        "swellTp": 17.680429000854495,
         "currentMs": 0.44314825631157745,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "mini": {
       "id": "mini",
@@ -2581,17 +2581,17 @@
         }
       ],
       "osf": {
-        "waveHs": 1.4360935688018883,
-        "windKmh": 9,
-        "windKnots": "4.8",
+        "waveHs": 1.4483382701873866,
+        "windKmh": 10,
+        "windKnots": "5.7",
         "windDir": "SSE",
-        "windDeg": 166.55164295976772,
-        "swellHs": 1.077777981758121,
-        "swellTp": 14.600382804870605,
+        "windDeg": 167.49503829262426,
+        "swellHs": 1.0882334709167512,
+        "swellTp": 14.545062065124512,
         "currentMs": 0.09054033017060889,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -2726,17 +2726,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.18434521555900574,
-        "windKmh": 11,
-        "windKnots": "5.8",
-        "windDir": "WSW",
-        "windDeg": 257.9420621964064,
-        "swellHs": 0.1649765521287918,
-        "swellTp": 16.417160034179688,
+        "waveHs": 0.18955200910568237,
+        "windKmh": 13,
+        "windKnots": "6.9",
+        "windDir": "W",
+        "windDeg": 261.2564853104678,
+        "swellHs": 0.16336584091186523,
+        "swellTp": 16.183284759521484,
         "currentMs": 0.11127520940654123,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -2749,19 +2749,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.7609497308731079,
-        "windKmh": 19,
-        "windKnots": "10.3",
+        "waveHs": 0.7968286871910095,
+        "windKmh": 20,
+        "windKnots": "10.8",
         "windDir": "WSW",
-        "windDeg": 253.03642199798065,
-        "swellHs": 0.5576363801956177,
-        "swellTp": 16.265193939208984,
+        "windDeg": 256.1156721954996,
+        "swellHs": 0.5790480375289917,
+        "swellTp": 15.883768081665039,
         "currentMs": 0.15817597749946305,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "naga": {
       "id": "naga",
@@ -2894,17 +2894,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.925816357135773,
-        "windKmh": 22,
-        "windKnots": "11.9",
+        "waveHs": 0.9055008292198186,
+        "windKmh": 23,
+        "windKnots": "12.6",
         "windDir": "ENE",
-        "windDeg": 72.32747879895291,
+        "windDeg": 70.848545811393,
         "swellHs": 0.05614182353019696,
         "swellTp": 15.913496971130371,
         "currentMs": 0.5200506388350156,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3039,17 +3039,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.5596784353256226,
-        "windKmh": 15,
-        "windKnots": "7.8",
+        "waveHs": 0.579505205154419,
+        "windKmh": 16,
+        "windKnots": "8.5",
         "windDir": "S",
-        "windDeg": 185.3822444785725,
-        "swellHs": 0.4845689833164215,
-        "swellTp": 12.098146438598633,
+        "windDeg": 185.1238121769645,
+        "swellHs": 0.5038976669311523,
+        "swellTp": 11.899836540222168,
         "currentMs": 0.390489402932628,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3184,17 +3184,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.6881340742111206,
-        "windKmh": 10,
-        "windKnots": "5.5",
+        "waveHs": 0.6784623861312866,
+        "windKmh": 8,
+        "windKnots": "4.5",
         "windDir": "WSW",
-        "windDeg": 238.7936509739269,
-        "swellHs": 0.6438708305358887,
-        "swellTp": 14.853243827819824,
+        "windDeg": 238.40655554424632,
+        "swellHs": 0.6320452094078064,
+        "swellTp": 14.866061210632324,
         "currentMs": 0.04592845055430844,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3329,17 +3329,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.5041320323944092,
-        "windKmh": 16,
-        "windKnots": "8.6",
+        "waveHs": 0.48136985301971436,
+        "windKmh": 12,
+        "windKnots": "6.5",
         "windDir": "WNW",
-        "windDeg": 300.1875002275814,
-        "swellHs": 0.21186895668506622,
-        "swellTp": 17.552888870239258,
+        "windDeg": 298.30967228521,
+        "swellHs": 0.21199391782283783,
+        "swellTp": 17.507173538208008,
         "currentMs": 0.13114654046452826,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3352,19 +3352,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.6397379636764526,
-        "windKmh": 10,
-        "windKnots": "5.2",
-        "windDir": "W",
-        "windDeg": 259.49611495841634,
-        "swellHs": 0.4981039762496948,
-        "swellTp": 15.067978858947754,
+        "waveHs": 0.6625002026557922,
+        "windKmh": 9,
+        "windKnots": "4.7",
+        "windDir": "WSW",
+        "windDeg": 257.9128288003531,
+        "swellHs": 0.5209194421768188,
+        "swellTp": 14.906251907348633,
         "currentMs": 0.02066989895121628,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "para": {
       "id": "para",
@@ -3497,17 +3497,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.34269604086875916,
-        "windKmh": 9,
-        "windKnots": "4.7",
+        "waveHs": 0.34583818912506104,
+        "windKmh": 8,
+        "windKnots": "4.2",
         "windDir": "S",
-        "windDeg": 171.17090528661555,
-        "swellHs": 0.2284841537475586,
-        "swellTp": 10.09526538848877,
+        "windDeg": 170.19749652255666,
+        "swellHs": 0.23581968247890472,
+        "swellTp": 13.180765151977539,
         "currentMs": 0.5374308353638515,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3642,17 +3642,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.46283379197120667,
-        "windKmh": 13,
+        "waveHs": 0.4753139019012451,
+        "windKmh": 14,
         "windKnots": "7.3",
         "windDir": "SW",
-        "windDeg": 227.2747917066921,
-        "swellHs": 0.379319429397583,
-        "swellTp": 16.414518356323242,
+        "windDeg": 228.57421419837257,
+        "swellHs": 0.3780956566333771,
+        "swellTp": 16.264917373657227,
         "currentMs": 0.21215928292848052,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3787,17 +3787,17 @@
         }
       ],
       "osf": {
-        "waveHs": 1.326341269016261,
-        "windKmh": 35,
-        "windKnots": "18.7",
+        "waveHs": 1.4000738215446424,
+        "windKmh": 34,
+        "windKnots": "18.5",
         "windDir": "NNE",
-        "windDeg": 24.14471271904742,
-        "swellHs": 0.9631303572654673,
-        "swellTp": 35.39679489135742,
+        "windDeg": 23.84521021842707,
+        "swellHs": 1.0308715391159002,
+        "swellTp": 35.21809402465821,
         "currentMs": 0.2716490283101367,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3932,17 +3932,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.8062354922294617,
-        "windKmh": 18,
-        "windKnots": "9.6",
+        "waveHs": 0.793654203414917,
+        "windKmh": 20,
+        "windKnots": "11.0",
         "windDir": "E",
-        "windDeg": 88.01467180252075,
-        "swellHs": 0.14941900968551636,
-        "swellTp": 15.202219009399414,
+        "windDeg": 86.07406724583018,
+        "swellHs": 0.1690002977848053,
+        "swellTp": 14.65160846710205,
         "currentMs": 0.2276633671701947,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -3955,19 +3955,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.501198947429657,
-        "windKmh": 4,
-        "windKnots": "2.3",
+        "waveHs": 0.4786088764667511,
+        "windKmh": 7,
+        "windKnots": "3.9",
         "windDir": "E",
-        "windDeg": 100.6694373217496,
-        "swellHs": 0.09844479709863663,
-        "swellTp": 15.962761878967285,
+        "windDeg": 100.60876867987892,
+        "swellHs": 0.11673637479543686,
+        "swellTp": 15.704667091369629,
         "currentMs": 0.1270306776165313,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "rames": {
       "id": "rames",
@@ -4100,17 +4100,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.38428044319153914,
-        "windKmh": 25,
-        "windKnots": "13.4",
+        "waveHs": 0.4018407464027514,
+        "windKmh": 26,
+        "windKnots": "14.2",
         "windDir": "NNE",
-        "windDeg": 28.948758081948682,
+        "windDeg": 18.158513090820065,
         "swellHs": 0.05330338329078559,
         "swellTp": 14.174982070922853,
         "currentMs": null,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -4123,19 +4123,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.3118704557418823,
+        "waveHs": 0.32753798365592957,
         "windKmh": 17,
-        "windKnots": "9.0",
+        "windKnots": "9.4",
         "windDir": "ENE",
-        "windDeg": 64.86565915021029,
-        "swellHs": 0.11547012627124786,
-        "swellTp": 17.796878814697266,
+        "windDeg": 67.43684616955844,
+        "swellHs": 0.12932714819908142,
+        "swellTp": 17.677457809448242,
         "currentMs": 0.3436108346490468,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "tuti": {
       "id": "tuti",
@@ -4268,17 +4268,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.4892314374446853,
-        "windKmh": 20,
-        "windKnots": "10.8",
+        "waveHs": 0.4836122691631295,
+        "windKmh": 21,
+        "windKnots": "11.1",
         "windDir": "E",
-        "windDeg": 82.94092720205066,
-        "swellHs": 0.29512104392051436,
-        "swellTp": 13.493711471557615,
+        "windDeg": 84.36462619087871,
+        "swellHs": 0.3048547804355595,
+        "swellTp": 13.258259773254395,
         "currentMs": 0.17465272148573058,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     },
@@ -4291,19 +4291,19 @@
       "events": [],
       "series": [],
       "osf": {
-        "waveHs": 0.7364780902862549,
+        "waveHs": 0.7212216854095459,
         "windKmh": 12,
-        "windKnots": "6.5",
-        "windDir": "SW",
-        "windDeg": 214.89863455295563,
-        "swellHs": 0.6813900470733643,
-        "swellTp": 16.431516647338867,
+        "windKnots": "6.7",
+        "windDir": "SSW",
+        "windDeg": 213.26239049434662,
+        "swellHs": 0.671258270740509,
+        "swellTp": 16.216449737548828,
         "currentMs": 0.17249589490830666,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
-      "updatedAt": "2026-12-12T03:45:43.533Z"
+      "updatedAt": "2026-12-12T04:30:42.876Z"
     },
     "vish": {
       "id": "vish",
@@ -4436,17 +4436,17 @@
         }
       ],
       "osf": {
-        "waveHs": 0.5027718544006348,
+        "waveHs": 0.5041884183883667,
         "windKmh": 5,
         "windKnots": "2.7",
         "windDir": "SSE",
-        "windDeg": 149.25524256446144,
-        "swellHs": 0.34242457151412964,
-        "swellTp": 11.713470458984375,
+        "windDeg": 150.72737542065707,
+        "swellHs": 0.35637137293815613,
+        "swellTp": 10.864798545837402,
         "currentMs": 0.13476771736971532,
         "isLive": true,
         "source": "INCOIS-OSF",
-        "updatedAt": "2026-12-12T03:45:43.533Z"
+        "updatedAt": "2026-12-12T04:30:42.876Z"
       },
       "updatedAt": "2026-12-11T18:31:17.499Z"
     }
